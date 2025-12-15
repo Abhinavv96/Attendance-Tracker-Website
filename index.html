@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendify - Smart Attendance Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Floating Particles -->
+<div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+<div class="particle" style="left: 20%; animation-delay: 1s;"></div>
+<div class="particle" style="left: 80%; animation-delay: 2s;"></div>
+<div class="particle" style="left: 90%; animation-delay: 3s;"></div>
+
+<div class="container">
+    <div class="header">
+        <h1>Attendify</h1>
+        <p>Smart Attendance Tracking System</p>
+    </div>
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card" style="animation-delay: 0.1s;">
+        <h3 id="totalStudents">8</h3>
+        <p>Total Students</p>
+    </div>
+    <div class="stat-card" style=
+    "animation-delay: 0.2s;">
+    <h3 id="presentCount">6</h3>
+    <p>Present Today</p>
+</div>
+<div class="stat-card" style="animation-delay: 0.3s;">
+    <h3 id="attendanceRate">75%</h3>
+    <p>Average Attendance</p>
+</div>
+<div class="stat-card" style="animation-delay: 0.4s;">
+    <h3 id="todayDate"></h3>
+    <p>Today's Date</p>
+</div>
+</div>
+<!-- Controls -->
+ <div class="controls-section">
+    <button class="control-btn mark-all-present" onclick="markAllPresent()">
+        Mark All Present
+    </button>
+    <button class="control-btn mark-all-absent" onclick="markAllAbsent()">
+        Mark All Absent
+    </button>
+    <button class="control-btn add-student" onclick="showAddStudentModal()">
+        Add Student
+    </button>
+</div>
+
+<!-- Students Table -->
+ <div class="students-section">
+    <h2 class="section-title">Attendance Management</h2>
+    <table id="studentsTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>Roll No</th>
+                <th>Status</th>
+                <th>Last Seen</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            <!-- Students will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <h2 id="modalTitle">Edit Student</h2>
+        <div class="form-group">
+            <label>Student Name</label>
+            <input type="text" id="editName" placeholder="Enter student name">
+        </div>
+        <div class="form-group">
+            <label>Roll Number</label>
+            <input type="text" id="editRollNo" placeholder="Enter roll number">
+        </div>
+        <div class="form-group">
+            <label>Status</label>
+            <select id="editStatus">
+                <option value="present">Present</option>
+                <option value="absent">Absent</option>
+            </select>
+        </div>
+        <div class="modal-buttons">
+            <button class="save-btn" onclick="saveStudent()">Save Changes</button>
+            <button class="cancel-btn" onclick="closeEditModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Add Student Modal -->
+<div id="addModal" class="modal">
+    <div class="modal-content">
+        <h2>Add New Student</h2>
+        <div class="form-group">
+            <label>Student Name</label>
+            <input type="text" id="addName" placeholder="Enter student name">
+        </div>
+        <div class="form-group">
+            <label>Roll Number</label>
+            <input type="text" id="addRollNo" placeholder="Enter roll number">
+        </div>
+        <div class="form-group">
+            <label>Initial Status</label>
+            <select id="addStatus">
+                <option value="present">Present</option>
+                <option value="absent">Absent</option>
+            </select>
+        </div>
+        <div class="modal-buttons">
+            <button class="save-btn" onclick="addNewStudent()">Add Student</button>
+            <button class="cancel-btn" onclick="closeAddModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div id="successModal" class="modal">
+    <div class="modal-content">
+        <div class="success-icon"> </div>
+        <h2 id="successMessage">Attendance Updated!</h2>
+        <p id="successDetail">Changes saved successfully.</p>
+        <button class="close-btn" onclick="closeSuccessModal()">Done</button>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
